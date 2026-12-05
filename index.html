@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Демонстрационная проверка клиентов и подрядчиков по ИНН.">
+  <title>Риск-профиль — проверка по ИНН</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="demo-data.js"></script>
+  <script defer src="risk.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar" id="top">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Риск-профиль</a>
+      <nav class="topnav" aria-label="Навигация по странице">
+        <a href="#examples">Демо-примеры</a>
+        <a href="#method">Методика</a>
+      </nav>
+      <span class="demo-label"><i aria-hidden="true"></i>Демо-режим</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="search-panel" aria-labelledby="main-title">
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <h1 id="main-title">Проверка <span>по ИНН</span></h1>
+          <p>Оцените благонадёжность клиента или подрядчика перед выдачей средств.</p>
+        </div>
+        <form id="search-form" novalidate>
+          <label for="inn">ИНН клиента или подрядчика</label>
+          <div class="search-field">
+            <input id="inn" name="inn" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"
+              placeholder="10 или 12 цифр" aria-describedby="search-message">
+            <button type="submit"><span class="search-icon" aria-hidden="true"></span>Проверить</button>
+          </div>
+          <p id="search-message" class="search-message" aria-live="polite">Проверка выполняется по синтетической базе</p>
+        </form>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section id="examples" class="examples" aria-labelledby="examples-title">
+        <h2 id="examples-title">Демо-примеры</h2>
+        <div id="examples-list" class="example-list"></div>
+      </section>
+
+      <section id="report" aria-labelledby="report-title" hidden>
+        <div class="section-heading">
+          <h2 id="report-title">Результат проверки</h2>
+          <p id="result-date"></p>
+        </div>
+        <div id="overview" class="overview"></div>
+        <div id="mandatory" class="mandatory" hidden></div>
+        <div class="checks-panel">
+          <div class="checks-top">
+            <h2>Критерии проверки</h2>
+            <label class="filter-toggle"><input type="checkbox" id="signals-only"> Только сигналы</label>
+          </div>
+          <div class="check-filters" id="check-filters" role="group" aria-label="Раздел проверки"></div>
+          <div id="checks-list"></div>
+        </div>
+      </section>
+      <div id="empty" class="empty" hidden></div>
+      <p id="announcement" class="sr-only" role="status"></p>
+      <noscript><p class="empty">Включите JavaScript в браузере для проверки по ИНН.</p></noscript>
+    </div>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Синтетические данные. Проверка выполняется локально в браузере.</p>
+    <details class="method" id="method">
+      <summary>Как рассчитывается риск</summary>
+      <p>Красный уровень означает существенный негативный сигнал. Жёлтый показывает основания для дополнительной проверки или нехватку данных. Зелёный означает, что по доступным критериям сигналы не выявлены.</p>
+      <p>В демо приняты пороги в 2 года аналогичного опыта, 3 завершённых проекта, превышение сметы более чем на 10% и материальность договора от 3% бюджета проекта.</p>
+      <p>Смена генподрядчика или договор генподряда свыше 15% бюджета проекта запускают обязательную проверку. Результат служит для оценки риска сотрудником.</p>
+    </details>
+  </footer>
+</body>
+</html>

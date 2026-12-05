@@ -1,0 +1,176 @@
+"use strict";
+
+// Идентификаторы с префиксом 00 используются только в демонстрационной базе.
+const demoContext = {
+  borrower: 'ООО «Демо Девелопмент»',
+  project: 'ЖК «Линия»',
+  projectBudget: 2_400_000_000,
+  snapshotDate: "2026-12-01",
+};
+
+const demoClients = [
+  {
+    inn: "000000000001",
+    name: "ИП Артём Дёмин",
+    exampleLabel: "Без сигналов",
+    role: "Подрядчик",
+    work: "Устройство фасадов",
+    totalExperienceYears: 8,
+    experienceYears: 6,
+    projectHistory: [
+      { name: "ЖК «Ольховый берег»", customer: "ООО «Демо СтройПарк»", work: "Устройство фасадов", year: 2026, comparable: true },
+      { name: "ЖК «Северный сад»", customer: "ООО «Демо Квартал»", work: "Монтаж навесных фасадов", year: 2025, comparable: true },
+      { name: "ЖК «Луговая терраса»", customer: "ООО «Демо СтройПарк»", work: "Облицовка фасадов", year: 2025, comparable: true },
+      { name: "ЖК «Верхний сквер»", customer: "ООО «Демо Горизонт»", work: "Утепление и облицовка фасадов", year: 2024, comparable: true },
+      { name: "ЖК «Ивовый холм»", customer: "ООО «Демо Квартал»", work: "Устройство фасадов", year: 2023, comparable: true },
+      { name: "ЖК «Тихая роща»", customer: "ООО «Демо СтройПарк»", work: "Остекление фасадов", year: 2022, comparable: true },
+      { name: "ЖК «Клёновый двор»", customer: "ООО «Демо Горизонт»", work: "Внутренняя отделка", year: 2020, comparable: false },
+      { name: "ЖК «Солнечная аллея»", customer: "ООО «Демо Квартал»", work: "Внутренняя отделка", year: 2019, comparable: false },
+    ],
+    sroRequired: true,
+    sroActive: true,
+    sroMemberships: [
+      { issuer: "Ассоциация «ДемоСРО Строй»", level: 2, works: "Строительство", active: true },
+    ],
+    generalContractor: false,
+    contractorChanged: false,
+    contractAmount: 58_000_000,
+    approvedWorkBudget: 61_000_000,
+    relations: [],
+    transactions: { relatedPayments: [] },
+    adverse: {
+      bankruptcy: false,
+      bankruptcyClaim: false,
+      liquidation: false,
+      enforcementDebt: 920_000,
+      monthlyRevenue: 19_500_000,
+      cardFile: null,
+      noRealOperations: false,
+    },
+  },
+  {
+    inn: "0000000002",
+    name: 'ООО «Вектор Монолит»',
+    exampleLabel: "Требует внимания",
+    role: "Подрядчик",
+    work: "Монолитные работы",
+    totalExperienceYears: 5,
+    experienceYears: 3,
+    projectHistory: [
+      { name: "ЖК «Маяк над рекой»", customer: "ООО «Демо Бюро Развития»", work: "Монолитный каркас", year: 2026, comparable: true },
+      { name: "ЖК «Красный клён»", customer: "ООО «Демо СтройПарк»", work: "Устройство монолитных перекрытий", year: 2025, comparable: true },
+      { name: "ЖК «Лесной проспект»", customer: "ООО «Демо Квартал»", work: "Монолитные фундаменты", year: 2024, comparable: true },
+      { name: "ЖК «Верхний сквер»", customer: "ООО «Демо Горизонт»", work: "Свайные работы", year: 2023, comparable: false },
+      { name: "ЖК «Новая перспектива»", customer: "ООО «Демо Бюро Развития»", work: "Подготовка площадки", year: 2022, comparable: false },
+    ],
+    sroRequired: true,
+    sroActive: true,
+    sroMemberships: [
+      { issuer: "Ассоциация «ДемоСРО Строй»", level: 2, works: "Строительство", active: true },
+      { issuer: "Ассоциация «ДемоСРО Проект»", level: 1, works: "Проектирование", active: true },
+    ],
+    generalContractor: false,
+    contractorChanged: false,
+    contractAmount: 276_000_000,
+    approvedWorkBudget: 252_000_000,
+    relations: [
+      {
+        code: "5.1.7ben",
+        type: "beneficiary",
+        affiliation: "legal",
+        name: "Васильева Марина Олеговна",
+        contractorShare: 35,
+        borrowerShare: 60,
+      },
+      {
+        type: "economic",
+        affiliation: "economic",
+        evidence: "Заёмщик и подрядчик совместно финансируют закупку материалов по одному договору поставки № ДЕМО-031.",
+      },
+    ],
+    transactions: {
+      relatedPayments: [
+        { recipient: "ООО «Демо Снаб Групп»", date: "2026-11-23", amount: 28_000_000 },
+        { recipient: "ООО «Демо Техресурс»", date: "2026-11-05", amount: 20_000_000 },
+      ],
+    },
+    adverse: {
+      bankruptcy: false,
+      bankruptcyClaim: false,
+      liquidation: false,
+      enforcementDebt: 1_800_000,
+      monthlyRevenue: 11_400_000,
+      cardFile: null,
+      noRealOperations: false,
+    },
+  },
+  {
+    inn: "0000000003",
+    name: 'ООО «Грань Инжиниринг»',
+    exampleLabel: "Высокий риск",
+    role: "Генподрядчик",
+    work: "Генеральный подряд",
+    totalExperienceYears: 2,
+    experienceYears: 1,
+    projectHistory: [
+      { name: "ЖК «Городской склон»", customer: "ООО «Демо СеверСтрой»", work: "Генеральный подряд", year: 2025, comparable: true },
+    ],
+    sroRequired: true,
+    sroActive: false,
+    sroMemberships: [
+      { issuer: "Ассоциация «ДемоСРО Строй»", level: 2, works: "Строительство", active: false },
+      { issuer: "Ассоциация «ДемоСРО Изыскания»", level: 1, works: "Инженерные изыскания", active: true },
+    ],
+    generalContractor: true,
+    contractorChanged: true,
+    generalContractScope: {
+      selfPerformsMainWorks: false,
+      mainWorks: "Устройство фундаментов и возведение монолитного каркаса",
+      basis: "Приложение № 2 к договору ДЕМО-ГП-03. Основные СМР переданы ООО «Демо Монтаж» по договору субподряда.",
+    },
+    contractAmount: 468_000_000,
+    approvedWorkBudget: 390_000_000,
+    relations: [
+      {
+        code: "5.1.7ow_crmlk",
+        type: "founder",
+        affiliation: "legal",
+        name: "ООО «Демо Актив»",
+        contractorShare: 35,
+        borrowerShare: 40,
+      },
+      { code: "5.1.1", type: "control", affiliation: "legal", share: 55, direction: "Заёмщик контролирует генподрядчика" },
+      { code: "developer", type: "developer", affiliation: "legal" },
+      {
+        type: "economic",
+        affiliation: "economic",
+        evidence: "Генподрядчик и заёмщик участвуют в единой системе расчётов по соглашению о централизованном казначействе ДЕМО-ЦК-07.",
+      },
+    ],
+    transactions: {
+      relatedPayments: [
+        { recipient: "ООО «Демо Актив»", date: "2026-11-20", amount: 120_000_000 },
+        { recipient: "ООО «Демо Монтаж»", date: "2026-11-12", amount: 42_000_000 },
+        { recipient: "ООО «Демо Техресурс»", date: "2026-10-28", amount: 24_000_000 },
+      ],
+    },
+    adverse: {
+      bankruptcy: {
+        date: "2026-11-09",
+        basis: "Определение арбитражного суда по делу ДЕМО-А01-24/2026 о введении наблюдения. Сообщение ЕФРСБ ДЕМО-1126.",
+      },
+      bankruptcyClaim: {
+        date: "2026-10-12",
+        basis: "Суд принял заявление ООО «Демо Кредитор» по делу ДЕМО-А01-24/2026. Основание заявления — просроченная задолженность по договору поставки.",
+      },
+      liquidation: {
+        date: "2026-09-18",
+        basis: "Решение участника о начале ликвидации от 15 сентября 2026 г. № ДЕМО-Л03. Запись ЕГРЮЛ ДЕМО-1809.",
+      },
+      enforcementDebt: 15_400_000,
+      monthlyRevenue: 35_000_000,
+      cardFile: { amount: 4_200_000, date: "2026-11-18" },
+      noRealOperations: true,
+    },
+  },
+];
