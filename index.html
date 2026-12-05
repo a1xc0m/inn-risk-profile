@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Демонстрационная проверка клиентов и подрядчиков по ИНН.">
   <title>Риск-профиль — проверка по ИНН</title>
+  <script src="layout.js"></script>
   <link rel="stylesheet" href="styles.css">
   <script defer src="demo-data.js"></script>
   <script defer src="risk.js"></script>
@@ -19,16 +20,24 @@
         <a href="#method">Методика</a>
       </nav>
       <span class="demo-label"><i aria-hidden="true"></i>Демо-режим</span>
+      <div class="theme-switch" role="group" aria-label="Тема оформления" hidden>
+        <button type="button" data-theme-option="light" aria-label="Светлая тема" title="Светлая тема" aria-pressed="true">
+          <span aria-hidden="true" class="theme-symbol">☀</span><span class="theme-label">Светлая</span>
+        </button>
+        <button type="button" data-theme-option="dark" aria-label="Тёмная тема" title="Тёмная тема" aria-pressed="false">
+          <span aria-hidden="true" class="theme-symbol">☾</span><span class="theme-label">Тёмная</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="search-panel" aria-labelledby="main-title">
-      <div class="wrap hero-inner">
-        <div class="intro">
-          <h1 id="main-title">Проверка <span>по ИНН</span></h1>
-          <p>Оцените благонадёжность клиента или подрядчика перед выдачей средств.</p>
-        </div>
+  <main class="wrap dashboard">
+    <section id="search-panel" class="panel search-panel" data-panel aria-labelledby="main-title">
+      <div class="panel-header hero-header">
+        <h1 id="main-title">Проверка <span>по ИНН</span></h1>
+      </div>
+      <div class="panel-body hero-body" id="search-content">
+        <p class="hero-description">Оцените благонадёжность клиента или подрядчика перед выдачей средств.</p>
         <form id="search-form" novalidate>
           <label for="inn">ИНН клиента или подрядчика</label>
           <div class="search-field">
@@ -41,32 +50,43 @@
       </div>
     </section>
 
-    <div class="wrap">
-      <section id="examples" class="examples" aria-labelledby="examples-title">
+    <section id="examples" class="panel examples" data-panel aria-labelledby="examples-title">
+      <div class="panel-header">
         <h2 id="examples-title">Демо-примеры</h2>
+      </div>
+      <div class="panel-body examples-body" id="examples-content">
         <div id="examples-list" class="example-list"></div>
-      </section>
+      </div>
+    </section>
 
-      <section id="report" aria-labelledby="report-title" hidden>
-        <div class="section-heading">
+    <div id="report" hidden>
+      <section id="result-panel" class="panel" data-panel aria-labelledby="report-title">
+        <div class="panel-header">
           <h2 id="report-title">Результат проверки</h2>
-          <p id="result-date"></p>
         </div>
-        <div id="overview" class="overview"></div>
-        <div id="mandatory" class="mandatory" hidden></div>
-        <div class="checks-panel">
+        <div class="panel-body result-body" id="result-content">
+          <p id="result-date"></p>
+          <div id="overview" class="overview"></div>
+          <div id="mandatory" class="mandatory" hidden></div>
+        </div>
+      </section>
+      <section id="criteria-panel" class="panel checks-panel" data-panel aria-labelledby="criteria-title">
+        <div class="panel-header">
+          <h2 id="criteria-title">Критерии проверки</h2>
+        </div>
+        <div class="panel-body" id="criteria-content">
           <div class="checks-top">
-            <h2>Критерии проверки</h2>
             <label class="filter-toggle"><input type="checkbox" id="signals-only"> Только сигналы</label>
           </div>
           <div class="check-filters" id="check-filters" role="group" aria-label="Раздел проверки"></div>
           <div id="checks-list"></div>
         </div>
       </section>
-      <div id="empty" class="empty" hidden></div>
-      <p id="announcement" class="sr-only" role="status"></p>
-      <noscript><p class="empty">Включите JavaScript в браузере для проверки по ИНН.</p></noscript>
     </div>
+    <div id="empty" class="empty" hidden></div>
+    <p id="announcement" class="sr-only" role="status"></p>
+    <p id="resize-instructions" class="sr-only">Перетащите за угол или используйте клавиши со стрелками. Home сбрасывает размер.</p>
+    <noscript><p class="empty">Включите JavaScript в браузере для проверки по ИНН.</p></noscript>
   </main>
 
   <footer class="wrap footer">

@@ -166,7 +166,10 @@ function showScenario(scenario, announce = true) {
     <div><h3>Обязательная проверка генподрядчика</h3><ul>${upfrontReasons.map((reason) => `<li>${reason}</li>`).join("")}</ul></div>
   ` : "";
   renderChecks();
-  if (announce) announcement.textContent = `${client.name}. ${label}. Сигналы: ${signalCount}.`;
+  if (announce) {
+    announcement.textContent = `${client.name}. ${label}. Сигналы: ${signalCount}.`;
+    report.dispatchEvent(new Event("resultready"));
+  }
 }
 
 function showSearchError(message, invalid) {
